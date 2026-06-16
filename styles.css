@@ -1,0 +1,633 @@
+:root {
+  color-scheme: light;
+  --bg: #f5f7f3;
+  --surface: #ffffff;
+  --surface-soft: #eef4f0;
+  --text: #23302f;
+  --muted: #697775;
+  --line: #dce5df;
+  --primary: #5f837f;
+  --primary-strong: #3f6662;
+  --accent: #c7836f;
+  --blue: #6688a8;
+  --warning: #bd8d42;
+  --danger: #b85d62;
+  --success: #5b8d67;
+  --shadow: 0 20px 50px rgba(49, 70, 66, 0.1);
+}
+
+body.dark {
+  color-scheme: dark;
+  --bg: #18211f;
+  --surface: #202c29;
+  --surface-soft: #263733;
+  --text: #edf4ef;
+  --muted: #a9b8b3;
+  --line: #354742;
+  --primary: #91bbb5;
+  --primary-strong: #b5d8d2;
+  --accent: #dc9b84;
+  --blue: #94b8d8;
+  --warning: #d7af65;
+  --danger: #df8589;
+  --success: #89be94;
+  --shadow: 0 20px 50px rgba(0, 0, 0, 0.24);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.app-shell {
+  display: grid;
+  grid-template-columns: 288px 1fr;
+  min-height: 100vh;
+}
+
+.sidebar {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+  padding: 24px;
+  background: var(--surface);
+  border-right: 1px solid var(--line);
+}
+
+.brand,
+.profile-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand-mark {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  background: var(--primary);
+  color: white;
+  font-weight: 800;
+}
+
+.brand span,
+.profile-card span,
+.metric small,
+.panel p,
+.section-toolbar p,
+.patient-card p,
+.activity-list p,
+.report-card span,
+.privacy-grid span {
+  display: block;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.nav-list {
+  display: grid;
+  gap: 8px;
+}
+
+.nav-item {
+  width: 100%;
+  min-height: 44px;
+  padding: 11px 12px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--muted);
+  text-align: left;
+}
+
+.nav-item:hover,
+.nav-item.active {
+  background: var(--surface-soft);
+  color: var(--text);
+}
+
+.profile-card {
+  margin-top: auto;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.status-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--success);
+}
+
+.main {
+  padding: 30px;
+  overflow: hidden;
+}
+
+.topbar,
+.section-toolbar,
+.panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.eyebrow {
+  margin: 0 0 6px;
+  color: var(--primary-strong);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  margin-bottom: 0;
+  font-size: clamp(1.85rem, 3vw, 2.65rem);
+}
+
+h2 {
+  margin-bottom: 6px;
+  font-size: 1.25rem;
+}
+
+h3 {
+  margin-bottom: 6px;
+}
+
+.top-actions,
+.attachment-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.primary-button,
+.ghost-button {
+  min-height: 42px;
+  border-radius: 8px;
+  padding: 0 16px;
+  border: 1px solid transparent;
+  font-weight: 700;
+}
+
+.primary-button {
+  background: var(--primary);
+  color: white;
+}
+
+.ghost-button {
+  background: var(--surface);
+  color: var(--text);
+  border-color: var(--line);
+}
+
+.view {
+  display: none;
+  margin-top: 28px;
+}
+
+.view.active {
+  display: block;
+}
+
+.metrics-grid,
+.patient-grid,
+.report-grid,
+.privacy-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.metric,
+.panel,
+.patient-card,
+.activity-list article,
+.report-card,
+.privacy-grid article {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+}
+
+.metric {
+  padding: 18px;
+}
+
+.metric strong {
+  display: block;
+  margin: 8px 0;
+  font-size: 2rem;
+}
+
+.metric.warn strong {
+  color: var(--danger);
+}
+
+.content-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 0.75fr;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.panel {
+  padding: 20px;
+}
+
+.panel.wide {
+  grid-row: span 2;
+}
+
+select,
+input,
+textarea {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  padding: 11px 12px;
+}
+
+textarea {
+  min-height: 118px;
+  resize: vertical;
+}
+
+.chart {
+  height: 330px;
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  align-items: end;
+  gap: 12px;
+  padding-top: 28px;
+}
+
+.bar {
+  min-height: 42px;
+  border-radius: 8px 8px 0 0;
+  display: flex;
+  align-items: end;
+  justify-content: center;
+  padding-bottom: 8px;
+  color: white;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.mood,
+.spark.up {
+  background: var(--primary);
+}
+
+.anxiety,
+.spark.warn {
+  background: var(--warning);
+}
+
+.stress,
+.spark.down {
+  background: var(--accent);
+}
+
+.sleep,
+.spark.stable {
+  background: var(--blue);
+}
+
+.alert-list,
+.timeline,
+.activity-list {
+  display: grid;
+  gap: 12px;
+}
+
+.alert {
+  padding: 13px;
+  border-radius: 8px;
+  background: var(--surface-soft);
+  border-left: 4px solid var(--warning);
+}
+
+.alert.critical {
+  border-color: var(--danger);
+}
+
+.alert.muted {
+  border-color: var(--muted);
+}
+
+.alert span {
+  display: block;
+  margin-top: 4px;
+  color: var(--muted);
+}
+
+.timeline div,
+.response-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.timeline time {
+  color: var(--primary-strong);
+  font-weight: 800;
+}
+
+.patient-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.patient-card {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 14px;
+  padding: 18px;
+}
+
+.avatar {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  background: var(--surface-soft);
+  color: var(--primary-strong);
+  font-weight: 800;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 28px;
+  padding: 0 10px;
+  border-radius: 999px;
+  background: var(--surface-soft);
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.badge.danger {
+  background: rgba(184, 93, 98, 0.13);
+  color: var(--danger);
+}
+
+.badge.success {
+  background: rgba(91, 141, 103, 0.15);
+  color: var(--success);
+}
+
+.badge.neutral {
+  background: rgba(102, 136, 168, 0.14);
+  color: var(--blue);
+}
+
+.patient-mode {
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.mood-picker {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(92px, 1fr));
+  gap: 10px;
+}
+
+.mood-picker button {
+  min-height: 104px;
+  display: grid;
+  gap: 8px;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 1.8rem;
+}
+
+.mood-picker span {
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.mood-picker .selected {
+  outline: 3px solid rgba(95, 131, 127, 0.25);
+  border-color: var(--primary);
+}
+
+.daily-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 22px;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+.daily-form label {
+  display: grid;
+  gap: 10px;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.daily-form .full,
+.attachment-row {
+  grid-column: 1 / -1;
+}
+
+.activity-list {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.activity-list article {
+  padding: 18px;
+}
+
+.builder-layout,
+.assistant-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.builder-layout .panel,
+.assistant-layout .panel {
+  display: grid;
+  gap: 12px;
+  align-content: start;
+}
+
+.report-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.report-card,
+.privacy-grid article {
+  padding: 18px;
+}
+
+.spark {
+  height: 76px;
+  margin-top: 18px;
+  border-radius: 8px;
+  clip-path: polygon(0 66%, 18% 42%, 36% 58%, 52% 30%, 70% 44%, 100% 18%, 100% 100%, 0 100%);
+}
+
+.assistant-layout {
+  grid-template-columns: minmax(0, 1.2fr) minmax(280px, 0.8fr);
+}
+
+.chat-window {
+  min-height: 430px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+.message {
+  max-width: 76%;
+  padding: 14px 16px;
+  border-radius: 8px;
+  line-height: 1.45;
+}
+
+.message.bot {
+  align-self: flex-start;
+  background: var(--surface-soft);
+}
+
+.message.user {
+  align-self: flex-end;
+  background: var(--primary);
+  color: white;
+}
+
+.privacy-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+@media (max-width: 1040px) {
+  .app-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    position: static;
+    height: auto;
+  }
+
+  .nav-list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .content-grid,
+  .patient-mode,
+  .builder-layout,
+  .assistant-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .metrics-grid,
+  .report-grid,
+  .privacy-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .patient-grid,
+  .activity-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 680px) {
+  .main,
+  .sidebar {
+    padding: 18px;
+  }
+
+  .topbar,
+  .section-toolbar,
+  .panel-header {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .nav-list,
+  .metrics-grid,
+  .mood-picker,
+  .daily-form,
+  .report-grid,
+  .privacy-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .chart {
+    height: 240px;
+    gap: 8px;
+  }
+
+  .patient-card {
+    grid-template-columns: auto 1fr;
+  }
+
+  .patient-card .badge {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
+
+  .message {
+    max-width: 92%;
+  }
+}

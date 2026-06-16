@@ -1,0 +1,16 @@
+{
+  "name": "Samuel Monitoramento Terapêutico",
+  "short_name": "Samuel",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f5f7f3",
+  "theme_color": "#6f8f8b",
+  "description": "Aplicativo de apoio ao acompanhamento terapêutico entre sessões.",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

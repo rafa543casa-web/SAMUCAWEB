@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#6f8f8b" />
+    <title>Samuel Monitoramento Terapêutico</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Navegação principal">
+        <div class="brand">
+          <div class="brand-mark">S</div>
+          <div>
+            <strong>Samuel</strong>
+            <span>Monitoramento Terapêutico</span>
+          </div>
+        </div>
+
+        <nav class="nav-list">
+          <button class="nav-item active" data-view="dashboard">Painel</button>
+          <button class="nav-item" data-view="patients">Pacientes</button>
+          <button class="nav-item" data-view="daily">Registro diário</button>
+          <button class="nav-item" data-view="activities">Atividades</button>
+          <button class="nav-item" data-view="questionnaires">Questionários</button>
+          <button class="nav-item" data-view="reports">Relatórios</button>
+          <button class="nav-item" data-view="assistant">Assistente IA</button>
+          <button class="nav-item" data-view="privacy">Segurança</button>
+        </nav>
+
+        <div class="profile-card">
+          <span class="status-dot"></span>
+          <div>
+            <strong>Dra. Helena Moura</strong>
+            <span>Psicóloga responsável</span>
+          </div>
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Acompanhamento clínico entre sessões</p>
+            <h1 id="page-title">Painel do Psicólogo</h1>
+          </div>
+          <div class="top-actions">
+            <button class="ghost-button" id="theme-toggle" aria-label="Alternar tema">Tema</button>
+            <button class="primary-button" data-view-target="patients">Novo paciente</button>
+          </div>
+        </header>
+
+        <section class="view active" id="dashboard">
+          <div class="metrics-grid">
+            <article class="metric">
+              <span>Pacientes</span>
+              <strong>42</strong>
+              <small>36 ativos no mês</small>
+            </article>
+            <article class="metric">
+              <span>Sem registros</span>
+              <strong>7</strong>
+              <small>Mais de 4 dias</small>
+            </article>
+            <article class="metric warn">
+              <span>Alertas emocionais</span>
+              <strong>5</strong>
+              <small>Necessitam revisão</small>
+            </article>
+            <article class="metric">
+              <span>Atividades concluídas</span>
+              <strong>78%</strong>
+              <small>Últimos 30 dias</small>
+            </article>
+          </div>
+
+          <div class="content-grid">
+            <section class="panel wide">
+              <div class="panel-header">
+                <div>
+                  <h2>Panorama emocional</h2>
+                  <p>Indicadores agregados dos pacientes ativos.</p>
+                </div>
+                <select aria-label="Período do gráfico">
+                  <option>Últimos 7 dias</option>
+                  <option>Últimos 30 dias</option>
+                  <option>Personalizado</option>
+                </select>
+              </div>
+              <div class="chart" aria-label="Gráfico de evolução emocional">
+                <div class="bar mood" style="height: 54%"><span>Seg</span></div>
+                <div class="bar anxiety" style="height: 68%"><span>Ter</span></div>
+                <div class="bar stress" style="height: 61%"><span>Qua</span></div>
+                <div class="bar sleep" style="height: 72%"><span>Qui</span></div>
+                <div class="bar mood" style="height: 48%"><span>Sex</span></div>
+                <div class="bar anxiety" style="height: 75%"><span>Sáb</span></div>
+                <div class="bar sleep" style="height: 64%"><span>Dom</span></div>
+              </div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-header">
+                <div>
+                  <h2>Alertas</h2>
+                  <p>Mudanças relevantes recentes.</p>
+                </div>
+              </div>
+              <div class="alert-list">
+                <article class="alert critical">
+                  <strong>Lucas A.</strong>
+                  <span>Humor muito baixo por 3 dias consecutivos.</span>
+                </article>
+                <article class="alert">
+                  <strong>Marina S.</strong>
+                  <span>Aumento de ansiedade de 4 para 8.</span>
+                </article>
+                <article class="alert muted">
+                  <strong>Rafael P.</strong>
+                  <span>Sem registro há 5 dias.</span>
+                </article>
+              </div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-header">
+                <div>
+                  <h2>Agenda</h2>
+                  <p>Atendimentos de hoje.</p>
+                </div>
+              </div>
+              <div class="timeline">
+                <div><time>14:00</time><span>Camila R.</span></div>
+                <div><time>15:30</time><span>Lucas A.</span></div>
+                <div><time>17:00</time><span>Ana M.</span></div>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="patients">
+          <div class="section-toolbar">
+            <div>
+              <h2>Pacientes</h2>
+              <p>Cadastro, histórico e acesso individual por perfil.</p>
+            </div>
+            <button class="primary-button">Cadastrar paciente</button>
+          </div>
+          <div class="patient-grid">
+            <article class="patient-card">
+              <div class="avatar">LA</div>
+              <div>
+                <h3>Lucas Andrade</h3>
+                <p>Registro hoje: 😔 Triste · Ansiedade 8</p>
+              </div>
+              <span class="badge danger">Alerta</span>
+            </article>
+            <article class="patient-card">
+              <div class="avatar">CM</div>
+              <div>
+                <h3>Camila Martins</h3>
+                <p>Registro hoje: 🙂 Bem · Sono 7</p>
+              </div>
+              <span class="badge success">Ativa</span>
+            </article>
+            <article class="patient-card">
+              <div class="avatar">RP</div>
+              <div>
+                <h3>Rafael Pereira</h3>
+                <p>Último registro há 5 dias</p>
+              </div>
+              <span class="badge neutral">Acompanhar</span>
+            </article>
+          </div>
+        </section>
+
+        <section class="view" id="daily">
+          <div class="patient-mode">
+            <div>
+              <p class="eyebrow">Área do paciente</p>
+              <h2>Registro diário de humor</h2>
+              <p>Registre como foi o dia. Essas informações ficam disponíveis apenas para você e sua psicóloga.</p>
+            </div>
+            <div class="mood-picker" role="radiogroup" aria-label="Humor do dia">
+              <button>😀<span>Muito bem</span></button>
+              <button class="selected">🙂<span>Bem</span></button>
+              <button>😐<span>Neutro</span></button>
+              <button>😔<span>Triste</span></button>
+              <button>😢<span>Muito triste</span></button>
+            </div>
+          </div>
+
+          <form class="daily-form">
+            <label>Ansiedade <input type="range" min="0" max="10" value="4" /></label>
+            <label>Estresse <input type="range" min="0" max="10" value="5" /></label>
+            <label>Energia <input type="range" min="0" max="10" value="6" /></label>
+            <label>Qualidade do sono <input type="range" min="0" max="10" value="7" /></label>
+            <label class="full">Observações<textarea placeholder="Escreva livremente sobre seu dia"></textarea></label>
+            <div class="attachment-row">
+              <button type="button" class="ghost-button">Anexar texto</button>
+              <button type="button" class="ghost-button">Gravar áudio</button>
+              <button type="button" class="primary-button">Salvar registro</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="view" id="activities">
+          <div class="section-toolbar">
+            <div>
+              <h2>Atividades terapêuticas</h2>
+              <p>Tarefas personalizadas com prazos, status e comentários.</p>
+            </div>
+            <button class="primary-button">Criar atividade</button>
+          </div>
+          <div class="activity-list">
+            <article>
+              <span class="badge neutral">Em andamento</span>
+              <h3>Exercício de respiração 4-7-8</h3>
+              <p>Praticar por 5 minutos antes de dormir até 20/06.</p>
+              <textarea placeholder="Comentário do paciente"></textarea>
+            </article>
+            <article>
+              <span class="badge success">Concluída</span>
+              <h3>Registro de gratidão</h3>
+              <p>Anotar três acontecimentos positivos do dia.</p>
+              <button class="ghost-button">Ver comentários</button>
+            </article>
+            <article>
+              <span class="badge">Pendente</span>
+              <h3>Leitura de material enviado</h3>
+              <p>Material em PDF sobre rotina de sono.</p>
+              <button class="ghost-button">Abrir material</button>
+            </article>
+          </div>
+        </section>
+
+        <section class="view" id="questionnaires">
+          <div class="builder-layout">
+            <section class="panel">
+              <h2>Criar questionário</h2>
+              <input placeholder="Título do questionário" />
+              <select>
+                <option>Múltipla escolha</option>
+                <option>Escala de 0 a 10</option>
+                <option>Sim ou não</option>
+                <option>Texto livre</option>
+              </select>
+              <textarea placeholder="Pergunta"></textarea>
+              <button class="primary-button">Adicionar pergunta</button>
+            </section>
+            <section class="panel">
+              <h2>Respostas recentes</h2>
+              <div class="response-row"><span>Inventário semanal</span><strong>18 respostas</strong></div>
+              <div class="response-row"><span>Rotina de sono</span><strong>12 respostas</strong></div>
+              <div class="response-row"><span>Ativação comportamental</span><strong>9 respostas</strong></div>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="reports">
+          <div class="section-toolbar">
+            <div>
+              <h2>Relatórios e gráficos</h2>
+              <p>Evolução semanal, mensal e personalizada.</p>
+            </div>
+            <button class="primary-button">Exportar relatório</button>
+          </div>
+          <div class="report-grid">
+            <article class="report-card"><strong>Humor</strong><span>Oscilação moderada</span><div class="spark up"></div></article>
+            <article class="report-card"><strong>Ansiedade</strong><span>Atenção nesta semana</span><div class="spark warn"></div></article>
+            <article class="report-card"><strong>Estresse</strong><span>Redução gradual</span><div class="spark down"></div></article>
+            <article class="report-card"><strong>Sono</strong><span>Estável</span><div class="spark stable"></div></article>
+          </div>
+        </section>
+
+        <section class="view" id="assistant">
+          <div class="assistant-layout">
+            <section class="chat-window">
+              <div class="message bot">Olá. Posso te ajudar a registrar como você está se sentindo hoje, sem julgamentos e no seu ritmo.</div>
+              <div class="message user">Estou ansioso e dormi mal.</div>
+              <div class="message bot">Sinto muito que tenha sido um dia difícil. Você gostaria de registrar o nível de ansiedade e contar o que percebeu no corpo?</div>
+            </section>
+            <section class="panel">
+              <h2>Limites da IA</h2>
+              <p>O assistente não diagnostica, não prescreve medicamentos e não substitui terapia. Em situações importantes, ele orienta o paciente a procurar seu psicólogo ou serviços de emergência.</p>
+              <button class="primary-button">Iniciar conversa acolhedora</button>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="privacy">
+          <div class="privacy-grid">
+            <article><strong>LGPD</strong><span>Consentimento, finalidade, retenção e exclusão de dados.</span></article>
+            <article><strong>Criptografia</strong><span>Dados protegidos em trânsito e em repouso.</span></article>
+            <article><strong>Acesso por perfil</strong><span>Paciente visualiza apenas sua própria conta.</span></article>
+            <article><strong>Login seguro</strong><span>Preparado para Firebase Authentication e MFA.</span></article>
+            <article><strong>Alertas responsáveis</strong><span>Sinalizações de risco para revisão do psicólogo.</span></article>
+            <article><strong>Sem diagnóstico</strong><span>Ferramenta de apoio ao acompanhamento clínico.</span></article>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
